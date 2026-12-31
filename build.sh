@@ -1,5 +1,6 @@
 #!/bin/bash
-# Builds build/Skerry.app. Needs only the Xcode command line tools.
+# Builds build/Skerry.app, and with --dmg also build/Skerry.dmg for releases.
+# Needs only the Xcode command line tools.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -32,3 +33,12 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 codesign --force --sign - "$APP"
 echo "Built $APP"
+
+if [[ "${1:-}" == "--dmg" ]]; then
+    STAGE="$(mktemp -d)"
+    trap 'rm -rf "$STAGE"' EXIT
+    ditto "$APP" "$STAGE/Skerry.app"
+    ln -s /Applications "$STAGE/Applications"
+    hdiutil create -quiet -ov -volname Skerry -srcfolder "$STAGE" -format UDZO build/Skerry.dmg
+    echo "Built build/Skerry.dmg"
+fi

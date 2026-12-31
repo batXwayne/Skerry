@@ -10,8 +10,8 @@ that have one. Needs Apple silicon and macOS 14.4 or later.
 
 ## Download
 
-Get `Skerry.zip` from the [latest release](https://github.com/batXwayne/Skerry/releases/latest),
-unzip it and move Skerry to Applications.
+Get `Skerry.dmg` from the [latest release](https://github.com/batXwayne/Skerry/releases/latest),
+open it and drag Skerry to Applications.
 
 The app isn't notarized by Apple, so macOS blocks it the first time. Open it once,
 then go to System Settings > Privacy & Security and click Open Anyway. If you'd
@@ -22,7 +22,8 @@ rather not, build it yourself:
     ./build.sh
     open build/Skerry.app
 
-Only the Xcode command line tools are needed. Right-click the island (or use the
+Only the Xcode command line tools are needed. `./build.sh --dmg` also makes the
+disk image used for releases. Right-click the island (or use the
 gear) for style, Open at Login and Quit.
 
 ## What it shows
