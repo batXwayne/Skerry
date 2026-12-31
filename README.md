@@ -8,6 +8,15 @@ barely rise above the water.
 It is a floating pill on Macs without a notch, and grows out of the notch on Macs
 that have one. Needs Apple silicon and macOS 14.4 or later.
 
+## Download
+
+Get `Skerry.zip` from the [latest release](https://github.com/batXwayne/Skerry/releases/latest),
+unzip it and move Skerry to Applications.
+
+The app isn't notarized by Apple, so macOS blocks it the first time. Open it once,
+then go to System Settings > Privacy & Security and click Open Anyway. If you'd
+rather not, build it yourself:
+
 ## Build and run
 
     ./build.sh
